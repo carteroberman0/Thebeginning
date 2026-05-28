@@ -6,7 +6,7 @@ export default function Footer() {
     <FooterUI
       logo={
         <Image
-          src="/logo-dark.png"
+          src="/logo-footer.png"
           alt="Captured Aerial"
           width={140}
           height={89}
