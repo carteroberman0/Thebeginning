@@ -34,21 +34,32 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
 
   const isGlass = scrolled || open || !darkTop;
+  // When glass is active the left side is black — links on right stay dark, logo on left needs white
   const linkColor = darkTop ? "rgba(255,255,255,0.70)" : "var(--muted)";
   const linkActiveColor = darkTop ? "#ffffff" : "var(--brand)";
-  const hamColor = darkTop ? "#ffffff" : "var(--text)";
+  const hamColor = (darkTop || isGlass) ? "#ffffff" : "var(--text)";
+  const logoSrc = (darkTop || isGlass) ? "/submark-white.png" : "/submark.png";
+
+  const navBg = isGlass
+    ? "linear-gradient(to right, #000000 0%, #ffffff 100%)"
+    : "transparent";
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300${isGlass ? " glass-nav" : ""}`}
-      style={{ background: isGlass ? undefined : "transparent" }}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      style={{
+        background: navBg,
+        backdropFilter: isGlass ? "blur(22px) saturate(200%)" : undefined,
+        WebkitBackdropFilter: isGlass ? "blur(22px) saturate(200%)" : undefined,
+        boxShadow: isGlass ? "0 1px 0 rgba(0,0,0,0.15), 0 4px 20px rgba(0,0,0,0.10)" : undefined,
+      }}
     >
       <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
 
         {/* ── Logo ── */}
         <Link href="/" className="flex items-center transition-opacity hover:opacity-80">
           <Image
-            src={darkTop ? "/submark-white.png" : "/submark.png"}
+            src={logoSrc}
             alt="Captured Aerial"
             width={270}
             height={107}
