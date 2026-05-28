@@ -67,10 +67,9 @@ export default function DroneAboutSection() {
             className="text-sm leading-relaxed mb-8 max-w-md"
             style={{ color: "rgba(255,255,255,0.6)" }}
           >
-            FAA Part 107 certified drone photography and videography for real estate,
-            commercial, and cinematic projects across New Jersey. Every shot planned
-            around golden-hour timing and ideal flight angles — so listings stop
-            scrolling and start selling.
+            We plan every shoot around the property — ideal angles, timing, altitude.
+            Residential, commercial, or cinematic, we get the shots that matter and
+            turn them around fast.
           </p>
 
           {/* Stats */}

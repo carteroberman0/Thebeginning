@@ -73,7 +73,7 @@ export default function Home() {
 
             <ScrollStagger className="grid grid-cols-1 md:grid-cols-3 gap-px mt-14 rounded-xl overflow-hidden" staggerDelay={0.12} delayStart={0.1}>
               {[
-                { label: "01", title: "Real Estate",    desc: "Aerial photos that move listings. Every angle, every roofline, every yard — shot and edited within 48 hours." },
+                { label: "01", title: "Real Estate",    desc: "Aerial photos that move listings. Every angle, every roofline, every yard — shot to make buyers stop and look." },
                 { label: "02", title: "Cinematic Video", desc: "4K walkthroughs and flyovers with full post-production. Property reveals, event coverage, commercial reels." },
                 { label: "03", title: "Cinematic Film",  desc: "Multi-session productions with color grading and cinematic storytelling — for high-value properties and brands." },
               ].map((s, i) => (

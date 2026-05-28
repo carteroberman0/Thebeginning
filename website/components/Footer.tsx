@@ -23,7 +23,6 @@ export default function Footer() {
       ]}
       legalLinks={[
         { href: "mailto:carteroberman0@gmail.com", label: "carteroberman0@gmail.com" },
-        { href: "/contact", label: "FAA Part 107 Certified" },
       ]}
       copyright={{
         text: `© ${new Date().getFullYear()} Captured Aerial.`,

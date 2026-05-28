@@ -113,7 +113,7 @@ export default function PortfolioPage() {
       <SectionHead
         eyebrow="Our Work"
         title="Portfolio"
-        lede="Aerial photography and video across New Jersey — shot with a DJI Mini 3, delivered within 48 hours."
+        lede="Aerial photography and video across New Jersey — every property, every angle."
       />
 
       <div className="mt-12 -mx-6">

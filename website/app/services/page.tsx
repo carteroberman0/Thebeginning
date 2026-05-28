@@ -38,7 +38,7 @@ export default function ServicesPage() {
           <SectionHead
             eyebrow="Pricing"
             title="Simple, Transparent Rates"
-            lede="FAA Part 107 certified. Edited within 48 hours. Serving New Jersey and surrounding areas."
+            lede="Flat-rate pricing for every property type. No hidden fees, no surprises."
             center
           />
         </ScrollReveal>
