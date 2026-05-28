@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "project": "Captured Aerial",
+  "register": "brand",
+  "colors": {
+    "bg": "#ffffff",
+    "surface": "#f4f9f4",
+    "surface2": "#e8f2e8",
+    "brand": "#2d6119",
+    "brandLight": "#437f25",
+    "brandDim": "rgba(45,97,25,0.10)",
+    "text": "#0d160b",
+    "muted": "#5a7054",
+    "border": "rgba(45,97,25,0.14)",
+    "htmlBg": "#f7fbf7"
+  },
+  "shadows": {
+    "sm": "0 1px 3px rgba(45,97,25,0.06), 0 1px 2px rgba(0,0,0,0.04)",
+    "md": "0 4px 16px rgba(45,97,25,0.08), 0 2px 6px rgba(0,0,0,0.04)",
+    "lg": "0 8px 32px rgba(45,97,25,0.10), 0 4px 12px rgba(0,0,0,0.06)",
+    "xl": "0 16px 48px rgba(45,97,25,0.12), 0 6px 18px rgba(0,0,0,0.07)"
+  },
+  "typography": {
+    "display": {
+      "family": "Cinzel",
+      "weights": [400, 600, 700, 900],
+      "usage": "h1, h2, h3 headings — uppercase, font-black"
+    },
+    "body": {
+      "family": "Montserrat",
+      "weights": [300, 400, 500, 600, 700, 800, 900],
+      "usage": "All body text and UI labels"
+    },
+    "scale": {
+      "hero": "clamp(2rem, 5vw, 3.75rem)",
+      "price": "clamp(2.5rem, 5vw, 3.5rem)",
+      "eyebrow": "10px / tracking-[0.35em] / uppercase",
+      "cardLabel": "13px / tracking-[0.25em] / uppercase",
+      "button": "12px / tracking-[0.18em] / uppercase",
+      "body": "14–16px",
+      "small": "13px"
+    }
+  },
+  "borderRadius": {
+    "pill": "9999px",
+    "card": "16px",
+    "component": "12px"
+  },
+  "surfaces": {
+    "glassCard": "rgba(255,255,255,0.68) / blur(22px)",
+    "glassDark": "rgba(4,14,4,0.50) / blur(28px)",
+    "glassNav": "rgba(247,251,247,0.80) / blur(22px)",
+    "pricingHighlight": "rgba(20,50,10,0.72)"
+  },
+  "components": {
+    "SectionHead": {
+      "file": "components/ui/SectionHead.tsx",
+      "variants": ["default", "centered"]
+    },
+    "PricingCard": {
+      "file": "components/PricingCard.tsx",
+      "variants": ["default (glass-card)", "highlighted (glass-dark)"]
+    },
+    "buttons": {
+      "base": ".btn",
+      "variants": [".btn-green", ".btn-white", ".btn-glass"]
+    }
+  },
+  "antiPatterns": [
+    "gradient-text",
+    "side-stripe-border",
+    "nested-cards",
+    "emoji-icons",
+    "eyebrow-on-every-section"
+  ]
+}

@@ -75,10 +75,9 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="glass-dark relative overflow-hidden"
+          className="glass-dark relative overflow-hidden px-6 py-10 sm:px-14 sm:py-12"
           style={{
             borderRadius: 28,
-            padding: "48px 56px 44px",
             width: "100%",
             maxWidth: 480,
             background: "rgba(4, 14, 4, 0.82)",
@@ -103,7 +102,7 @@ export default function HeroSection() {
               height={374}
               priority
               quality={100}
-              className="w-64 sm:w-80 h-auto"
+              className="w-48 sm:w-64 md:w-80 h-auto"
             />
 
             <p
