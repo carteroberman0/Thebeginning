@@ -6,7 +6,7 @@ export default function Footer() {
     <FooterUI
       logo={
         <Image
-          src="/logo-color.png"
+          src="/logo-footer.png"
           alt="Captured Aerial"
           width={140}
           height={89}
@@ -23,7 +23,6 @@ export default function Footer() {
       ]}
       legalLinks={[
         { href: "mailto:carteroberman0@gmail.com", label: "carteroberman0@gmail.com" },
-        { href: "/contact", label: "FAA Part 107 Certified" },
       ]}
       copyright={{
         text: `© ${new Date().getFullYear()} Captured Aerial.`,

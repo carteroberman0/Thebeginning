@@ -12,6 +12,8 @@ const fieldStyle = {
   border: "2px solid var(--text)",
 };
 
+const labelClass = "text-[11px] font-extrabold tracking-[0.25em] uppercase";
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
@@ -41,30 +43,31 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="p-10 text-center border-2" style={{ borderColor: "var(--brand)", background: "var(--surface)" }}>
-        <p className="text-3xl mb-3" style={{ color: "var(--brand)" }}>✓</p>
-        <h3 className="font-black uppercase tracking-wide text-text mb-2">Message Sent!</h3>
-        <p style={{ color: "var(--muted)" }}>We'll get back to you within 48 hours.</p>
+      <div role="status" className="p-10 text-center border-2" style={{ borderColor: "var(--brand)", background: "var(--surface)" }}>
+        <p className="text-3xl mb-3" aria-hidden="true" style={{ color: "var(--brand)" }}>✓</p>
+        <h3 className="font-black uppercase tracking-wide mb-2" style={{ color: "var(--brand)" }}>Message Sent!</h3>
+        <p style={{ color: "var(--muted)" }}>We&apos;ll get back to you within 48 hours.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <Field name="name" label="Name" type="text" required />
-        <Field name="email" label="Email" type="email" required />
+        <Field name="name" label="Name" type="text" required autoComplete="name" />
+        <Field name="email" label="Email" type="email" required autoComplete="email" />
       </div>
-      <Field name="phone" label="Phone (optional)" type="tel" />
+      <Field name="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-[11px] font-extrabold tracking-[0.25em] uppercase" style={{ color: "var(--text)" }}>
+        <label htmlFor="projectType" className={labelClass} style={{ color: "var(--text)" }}>
           Project Type
         </label>
         <select
+          id="projectType"
           name="projectType"
           required
-          className="px-4 py-3 text-sm outline-none"
+          className="px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2d6119]"
           style={fieldStyle}
         >
           <option value="">Select a type…</option>
@@ -73,21 +76,22 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-[11px] font-extrabold tracking-[0.25em] uppercase" style={{ color: "var(--text)" }}>
+        <label htmlFor="message" className={labelClass} style={{ color: "var(--text)" }}>
           Message
         </label>
         <textarea
+          id="message"
           name="message"
           required
           rows={5}
           placeholder="Tell us about your project, location, and timeline…"
-          className="px-4 py-3 text-sm outline-none resize-none"
+          className="px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2d6119] resize-none"
           style={fieldStyle}
         />
       </div>
 
       {status === "error" && (
-        <p className="text-sm" style={{ color: "#c0392b" }}>
+        <p role="alert" className="text-sm" style={{ color: "#c0392b" }}>
           Something went wrong. Please try again or email us directly.
         </p>
       )}
@@ -103,17 +107,31 @@ export default function ContactForm() {
   );
 }
 
-function Field({ name, label, type, required }: { name: string; label: string; type: string; required?: boolean }) {
+function Field({
+  name,
+  label,
+  type,
+  required,
+  autoComplete,
+}: {
+  name: string;
+  label: string;
+  type: string;
+  required?: boolean;
+  autoComplete?: string;
+}) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[11px] font-extrabold tracking-[0.25em] uppercase" style={{ color: "var(--text)" }}>
+      <label htmlFor={name} className={labelClass} style={{ color: "var(--text)" }}>
         {label}
       </label>
       <input
+        id={name}
         name={name}
         type={type}
         required={required}
-        className="px-4 py-3 text-sm outline-none"
+        autoComplete={autoComplete}
+        className="px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2d6119]"
         style={{
           background: "var(--surface-2)",
           color: "var(--text)",
